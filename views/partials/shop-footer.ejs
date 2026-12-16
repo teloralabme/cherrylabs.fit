@@ -1,0 +1,17 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong><%= storeName %></strong>
+      <p class="muted">Cash on delivery · <%= settings.delivery_info %></p>
+    </div>
+    <div class="muted">
+      <% if (settings.contact_email) { %><div><a href="mailto:<%= settings.contact_email %>"><%= settings.contact_email %></a></div><% } %>
+      <% if (settings.contact_phone) { %><div><%= settings.contact_phone %></div><% } %>
+      <div>High caffeine content. Not recommended for children, pregnant or breast-feeding women.</div>
+      <div>&copy; <%= new Date().getFullYear() %> <%= storeName %></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<%- include('../partials/admin-header') %>
+<h1>Settings</h1>
+<form method="post" action="/admin/settings" class="form panel">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <h2>Prices &amp; delivery</h2>
+  <div class="row">
+    <label class="field"><span>Currency symbol</span><input name="currency_symbol" value="<%= form.currency_symbol %>" maxlength="5"></label>
+    <label class="field"><span>Symbol position</span>
+      <select name="currency_position">
+        <option value="after" <%= form.currency_position === 'after' ? 'selected' : '' %>>After (9.99 €)</option>
+        <option value="before" <%= form.currency_position === 'before' ? 'selected' : '' %>>Before (€9.99)</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <label class="field"><span>Delivery fee</span><input name="shipping_fee_cents" value="<%= form.shipping_fee_cents %>" inputmode="decimal"></label>
+    <label class="field"><span>Free delivery from (0 = never)</span><input name="free_shipping_threshold_cents" value="<%= form.free_shipping_threshold_cents %>" inputmode="decimal"></label>
+    <label class="field"><span>Minimum order (0 = none)</span><input name="min_order_cents" value="<%= form.min_order_cents %>" inputmode="decimal"></label>
+    <label class="field"><span>Max quantity per product</span><input name="max_qty_per_item" type="number" min="1" value="<%= form.max_qty_per_item %>"></label>
+  </div>
+  <label class="field"><span>Delivery info (shown on product, checkout, footer)</span><input name="delivery_info" value="<%= form.delivery_info %>"></label>
+  <label class="field"><span>Announcement bar (empty = hidden)</span><input name="announcement" value="<%= form.announcement %>"></label>
+
+  <h2>Contact &amp; notifications</h2>
+  <div class="row">
+    <label class="field"><span>New-order notification email</span><input name="admin_notify_email" type="email" value="<%= form.admin_notify_email %>" placeholder="you@example.com"></label>
+    <label class="field"><span>Public contact email</span><input name="contact_email" type="email" value="<%= form.contact_email %>"></label>
+    <label class="field"><span>Public contact phone</span><input name="contact_phone" value="<%= form.contact_phone %>"></label>
+  </div>
+  <button class="btn">Save settings</button>
+</form>
+
+<section class="panel">
+  <h2>Email (Amazon SES)</h2>
+  <p>Status: <strong class="<%= mailEnabled ? 'ok' : 'danger' %>"><%= mailEnabled ? 'Configured' : 'Not configured' %></strong> · Sending as <code><%= mailFrom %></code></p>
+  <p class="muted small">SMTP credentials are set in the server's <code>.env</code> file, not here. See <code>docs/03-amazon-ses.md</code>.</p>
+  <form method="post" action="/admin/settings/test-email" class="inline-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="email" name="to" placeholder="<%= admin.email %>">
+    <button class="btn btn-ghost">Send test email</button>
+  </form>
+</section>
+<%- include('../partials/admin-footer') %>

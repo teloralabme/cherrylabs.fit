@@ -1,0 +1,36 @@
+<%- include('../partials/admin-header') %>
+<h1>Account</h1>
+<div class="two-col">
+  <section class="panel">
+    <h2>Change your password</h2>
+    <form method="post" action="/admin/account/password" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field"><span>Current password</span><input type="password" name="current" required autocomplete="current-password"></label>
+      <label class="field"><span>New password (min 10 chars)</span><input type="password" name="password" minlength="10" required autocomplete="new-password"></label>
+      <label class="field"><span>Repeat new password</span><input type="password" name="confirm" minlength="10" required autocomplete="new-password"></label>
+      <button class="btn">Change password</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Admins</h2>
+    <table class="table">
+      <tbody>
+      <% admins.forEach(function (a) { %>
+        <tr><td><%= a.email %><% if (a.id === admin.id) { %> <span class="muted small">(you)</span><% } %></td>
+          <td class="right"><% if (a.id !== admin.id) { %>
+            <form method="post" action="/admin/account/admins/<%= a.id %>/delete" class="inline" data-confirm="Remove admin <%= a.email %>?">
+              <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-sm btn-danger">Remove</button>
+            </form><% } %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <h3>Add admin</h3>
+    <form method="post" action="/admin/account/admins" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field"><span>Email</span><input type="email" name="email" required></label>
+      <label class="field"><span>Password (min 10 chars)</span><input type="password" name="password" minlength="10" required autocomplete="new-password"></label>
+      <button class="btn btn-ghost">Add admin</button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/admin-footer') %>

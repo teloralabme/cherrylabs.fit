@@ -1,0 +1,29 @@
+{
+  "name": "cherrylabs-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Energy drink storefront with cash-on-delivery checkout and admin panel",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "better-sqlite3-session-store": "^0.1.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.7"
+  }
+}

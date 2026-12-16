@@ -1,0 +1,6 @@
+# Keep Unix line endings so shell scripts work on the Linux server
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary

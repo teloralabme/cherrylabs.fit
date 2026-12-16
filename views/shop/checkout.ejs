@@ -1,0 +1,62 @@
+<%- include('../partials/shop-header') %>
+<h1>Checkout</h1>
+<div class="checkout">
+  <form method="post" action="/checkout" class="form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <% if (errors.cart) { %><div class="flash flash-error"><%= errors.cart %></div><% } %>
+
+    <h2>Delivery details</h2>
+    <% function field(name, label, opts) { opts = opts || {}; %>
+      <label class="field <%= errors[name] ? 'has-error' : '' %>">
+        <span><%= label %><%= opts.optional ? ' (optional)' : '' %></span>
+        <% if (opts.textarea) { %>
+          <textarea name="<%= name %>" rows="3"><%= form[name] || '' %></textarea>
+        <% } else { %>
+          <input name="<%= name %>" type="<%= opts.type || 'text' %>" value="<%= form[name] || '' %>" autocomplete="<%= opts.ac || 'on' %>" <%= opts.optional ? '' : 'required' %>>
+        <% } %>
+        <% if (errors[name]) { %><small class="error"><%= errors[name] %></small><% } %>
+      </label>
+    <% } %>
+    <% field('customer_name', 'Full name', { ac: 'name' }) %>
+    <div class="row">
+      <% field('phone', 'Phone', { type: 'tel', ac: 'tel' }) %>
+      <% field('email', 'Email', { type: 'email', ac: 'email' }) %>
+    </div>
+    <% field('address', 'Street address', { ac: 'street-address' }) %>
+    <div class="row">
+      <% field('city', 'City', { ac: 'address-level2' }) %>
+      <% field('postal_code', 'Postal code', { ac: 'postal-code', optional: true }) %>
+    </div>
+    <% field('notes', 'Notes for the courier', { textarea: true, optional: true }) %>
+
+    <h2>Payment</h2>
+    <div class="pay-option">
+      <strong>💵 Cash on delivery</strong>
+      <p class="muted small">Pay <strong><%= money(cart.total_cents) %></strong> in cash to the courier when you receive your order.</p>
+    </div>
+    <label class="check <%= errors.accept_terms ? 'has-error' : '' %>">
+      <input type="checkbox" name="accept_terms" value="1">
+      I confirm my details are correct and I will pay <%= money(cart.total_cents) %> on delivery.
+    </label>
+    <% if (errors.accept_terms) { %><small class="error"><%= errors.accept_terms %></small><% } %>
+
+    <button class="btn btn-lg btn-block">Place order</button>
+  </form>
+
+  <aside class="summary">
+    <h2>Your order</h2>
+    <ul class="summary-items">
+      <% cart.items.forEach(function (i) { %>
+        <li><span><%= i.quantity %> × <%= i.product.name %></span><span><%= money(i.line_total_cents) %></span></li>
+      <% }) %>
+    </ul>
+    <dl class="totals">
+      <dt>Subtotal</dt><dd><%= money(cart.subtotal_cents) %></dd>
+      <dt>Delivery</dt><dd><%= cart.shipping_cents ? money(cart.shipping_cents) : 'Free' %></dd>
+      <dt class="total">To pay on delivery</dt><dd class="total"><%= money(cart.total_cents) %></dd>
+    </dl>
+    <a href="/cart" class="small">Edit cart</a>
+  </aside>
+</div>
+<%- include('../partials/shop-footer') %>

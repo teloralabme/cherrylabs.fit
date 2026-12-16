@@ -1,0 +1,44 @@
+<%- include('../partials/admin-header') %>
+<h1>Dashboard</h1>
+<% if (!mailEnabled) { %>
+  <div class="flash flash-info">Email is not configured – order emails are only written to the server log. See <code>docs/03-amazon-ses.md</code>.</div>
+<% } %>
+<% if (!settings.admin_notify_email) { %>
+  <div class="flash flash-info">Set an <a href="/admin/settings">order notification email</a> to get an email for every new order.</div>
+<% } %>
+<div class="stats">
+  <a class="stat" href="/admin/orders?status=new"><span class="stat-n"><%= stats.newOrders %></span><span>New orders to confirm</span></a>
+  <a class="stat" href="/admin/orders?status=confirmed"><span class="stat-n"><%= stats.toShip %></span><span>Confirmed, ready to ship</span></a>
+  <a class="stat" href="/admin/orders?status=shipped"><span class="stat-n"><%= money(stats.awaitingCash.s) %></span><span>Cash with couriers (<%= stats.awaitingCash.n %> shipped)</span></a>
+  <div class="stat"><span class="stat-n"><%= stats.today.n %></span><span>Orders today · <%= money(stats.today.s) %></span></div>
+  <div class="stat"><span class="stat-n"><%= money(stats.collected30.s) %></span><span>Collected, last 30 days (<%= stats.collected30.n %>)</span></div>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Recent orders</h2>
+    <% if (!recent.length) { %><p class="muted">No orders yet.</p><% } else { %>
+    <table class="table">
+      <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+      <% recent.forEach(function (o) { %>
+        <tr><td><a href="/admin/orders/<%= o.id %>"><%= o.order_number %></a></td><td><%= o.customer_name %><br><span class="muted small"><%= o.city %></span></td><td><%= money(o.total_cents) %></td><td><%- include('../partials/status', { s: o.status }) %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </section>
+  <section class="panel">
+    <h2>Low stock (≤ 10)</h2>
+    <% if (!lowStock.length) { %><p class="muted">All good.</p><% } else { %>
+    <table class="table">
+      <tbody>
+      <% lowStock.forEach(function (p) { %>
+        <tr><td><a href="/admin/products/<%= p.id %>/edit"><%= p.name %></a></td><td class="right <%= p.stock === 0 ? 'danger' : '' %>"><%= p.stock %> left</td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/admin-footer') %>

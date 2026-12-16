@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= title %> · Admin · <%= storeName %></title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/js/admin.js" defer></script>
+</head>
+<body class="admin">
+<% if (admin) { %>
+<header class="admin-header">
+  <div class="wrap header-inner">
+    <a href="/admin" class="logo"><span class="logo-mark">⚡</span><%= storeName %> <span class="muted small">admin</span></a>
+    <nav>
+      <% [['/admin','Dashboard'],['/admin/orders','Orders'],['/admin/products','Products'],['/admin/settings','Settings'],['/admin/account','Account']].forEach(function (l) { %>
+        <a href="<%= l[0] %>" class="<%= (l[0] === '/admin' ? currentPath === '/' : currentPath.startsWith(l[0].replace('/admin',''))) ? 'active' : '' %>"><%= l[1] %></a>
+      <% }) %>
+      <a href="/" target="_blank" rel="noopener">View shop ↗</a>
+      <form method="post" action="/admin/logout" class="inline">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="link-btn">Log out</button>
+      </form>
+    </nav>
+  </div>
+</header>
+<% } %>
+<main class="wrap admin-main">
+<% flash.forEach(function (f) { %><div class="flash flash-<%= f.type %>"><%= f.message %></div><% }) %>

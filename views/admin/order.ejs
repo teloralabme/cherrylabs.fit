@@ -1,0 +1,61 @@
+<%- include('../partials/admin-header') %>
+<a href="/admin/orders" class="muted small">&larr; Orders</a>
+<div class="page-head">
+  <h1><%= order.order_number %> <%- include('../partials/status', { s: order.status }) %></h1>
+  <button class="btn btn-ghost" data-print>Print packing slip</button>
+</div>
+<p class="muted">Placed <%= order.created_at %> UTC · Last update <%= order.updated_at %> UTC · Payment: <strong>Cash on delivery</strong></p>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Items</h2>
+    <table class="table">
+      <thead><tr><th>Product</th><th>Unit</th><th>Qty</th><th class="right">Total</th></tr></thead>
+      <tbody>
+      <% items.forEach(function (i) { %>
+        <tr><td><%= i.product_name %></td><td><%= money(i.unit_price_cents) %></td><td><%= i.quantity %></td><td class="right"><%= money(i.line_total_cents) %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+    <dl class="totals">
+      <dt>Subtotal</dt><dd><%= money(order.subtotal_cents) %></dd>
+      <dt>Delivery</dt><dd><%= money(order.shipping_cents) %></dd>
+      <dt class="total">Collect in cash</dt><dd class="total"><%= money(order.total_cents) %></dd>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>Customer</h2>
+    <p><strong><%= order.customer_name %></strong><br>
+      <a href="tel:<%= order.phone %>"><%= order.phone %></a><br>
+      <a href="mailto:<%= order.email %>"><%= order.email %></a></p>
+    <p><%= order.address %><br><%= order.postal_code %> <%= order.city %></p>
+    <% if (order.notes) { %><p class="note"><strong>Customer note:</strong> <%= order.notes %></p><% } %>
+  </section>
+</div>
+
+<div class="two-col no-print">
+  <section class="panel">
+    <h2>Update status</h2>
+    <form method="post" action="/admin/orders/<%= order.id %>/status" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field"><span>Status</span>
+        <select name="status">
+          <% statuses.forEach(function (s) { %><option value="<%= s %>" <%= s === order.status ? 'selected' : '' %>><%= statusLabels[s] %></option><% }) %>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="notify" value="1" checked> Email the customer (for Confirmed / Shipped / Cancelled)</label>
+      <button class="btn">Update</button>
+      <p class="muted small">Cancelled / Returned puts the items back into stock automatically.</p>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Internal note</h2>
+    <form method="post" action="/admin/orders/<%= order.id %>/note" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <textarea name="admin_note" rows="4" placeholder="Tracking number, call notes… (not visible to the customer)"><%= order.admin_note %></textarea>
+      <button class="btn btn-ghost">Save note</button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/admin-footer') %>

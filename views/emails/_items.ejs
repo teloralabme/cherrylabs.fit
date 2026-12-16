@@ -1,0 +1,8 @@
+<table width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:14px">
+  <% items.forEach(function (i) { %>
+  <tr style="border-bottom:1px solid #eee"><td><%= i.quantity %> × <%= i.product_name %></td><td align="right"><%= money(i.line_total_cents) %></td></tr>
+  <% }) %>
+  <tr><td>Subtotal</td><td align="right"><%= money(order.subtotal_cents) %></td></tr>
+  <tr><td>Delivery</td><td align="right"><%= order.shipping_cents ? money(order.shipping_cents) : 'Free' %></td></tr>
+  <tr><td><strong>To pay on delivery (cash)</strong></td><td align="right"><strong><%= money(order.total_cents) %></strong></td></tr>
+</table>

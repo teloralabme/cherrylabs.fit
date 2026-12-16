@@ -1,0 +1,45 @@
+<%- include('../partials/shop-header') %>
+<section class="hero">
+  <h1>Fuel that hits different.</h1>
+  <p>Energy drinks delivered to your door. No card needed – <strong>pay the courier in cash</strong> when it arrives.</p>
+  <a href="#products" class="btn btn-lg">Shop the range</a>
+</section>
+
+<section id="products">
+  <h2 class="section-title">The range</h2>
+  <% if (!products.length) { %>
+    <p class="muted">No products yet. Check back soon!</p>
+  <% } %>
+  <div class="grid">
+    <% products.forEach(function (p) { %>
+      <article class="card">
+        <a href="/p/<%= p.slug %>" class="card-visual" style="--c: <%= p.color %>"><%- include('../partials/product-visual', { p }) %></a>
+        <div class="card-body">
+          <h3><a href="/p/<%= p.slug %>"><%= p.name %></a></h3>
+          <% if (p.tagline) { %><p class="muted small"><%= p.tagline %></p><% } %>
+          <div class="price-row">
+            <span class="price"><%= money(p.price_cents) %></span>
+            <% if (p.compare_at_cents && p.compare_at_cents > p.price_cents) { %><s class="muted"><%= money(p.compare_at_cents) %></s><% } %>
+          </div>
+          <% if (p.stock > 0) { %>
+            <form method="post" action="/cart/add">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <input type="hidden" name="product_id" value="<%= p.id %>">
+              <input type="hidden" name="quantity" value="1">
+              <button class="btn btn-block">Add to cart</button>
+            </form>
+          <% } else { %>
+            <button class="btn btn-block" disabled>Sold out</button>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="perks">
+  <div><strong>💵 Cash on delivery</strong><p class="muted">Pay only when your drinks arrive.</p></div>
+  <div><strong>🚚 Fast delivery</strong><p class="muted"><%= settings.delivery_info %></p></div>
+  <div><strong>❄️ Best served cold</strong><p class="muted">Freshly stocked, sealed cans.</p></div>
+</section>
+<%- include('../partials/shop-footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/admin-header') %>
+<div class="page-head">
+  <h1>Products</h1>
+  <a class="btn" href="/admin/products/new">+ New product</a>
+</div>
+<% if (!products.length) { %><p class="muted">No products yet. Create your first one, or run <code>npm run seed</code> for sample data.</p><% } else { %>
+<table class="table">
+  <thead><tr><th></th><th>Name</th><th>Price</th><th>Stock</th><th>Visible</th><th>Order</th><th></th></tr></thead>
+  <tbody>
+  <% products.forEach(function (p) { %>
+    <tr class="<%= p.is_active ? '' : 'dim' %>">
+      <td class="thumb" style="--c: <%= p.color %>"><% if (p.image) { %><img src="/uploads/<%= p.image %>" alt=""><% } else { %><span class="swatch"></span><% } %></td>
+      <td><a href="/admin/products/<%= p.id %>/edit"><strong><%= p.name %></strong></a><br><span class="muted small">/p/<%= p.slug %></span></td>
+      <td><%= money(p.price_cents) %></td>
+      <td>
+        <form method="post" action="/admin/products/<%= p.id %>/stock" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="number" name="stock" value="<%= p.stock %>" min="0" class="qty <%= p.stock === 0 ? 'danger' : '' %>">
+          <button class="btn btn-sm btn-ghost">Save</button>
+        </form>
+      </td>
+      <td><%= p.is_active ? 'Yes' : 'Hidden' %></td>
+      <td><%= p.sort_order %></td>
+      <td class="right nowrap">
+        <a class="btn btn-sm btn-ghost" href="/admin/products/<%= p.id %>/edit">Edit</a>
+        <form method="post" action="/admin/products/<%= p.id %>/delete" class="inline" data-confirm="Delete <%= p.name %>? This cannot be undone. (Tip: untick “Visible” to hide it instead.)">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('../partials/admin-footer') %>

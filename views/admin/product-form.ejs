@@ -1,0 +1,40 @@
+<%- include('../partials/admin-header') %>
+<a href="/admin/products" class="muted small">&larr; Products</a>
+<h1><%= title %></h1>
+<% errors.forEach(function (e) { %><div class="flash flash-error"><%= e %></div><% }) %>
+<form method="post" action="<%= product.id ? `/admin/products/${product.id}/edit` : '/admin/products/new' %>" enctype="multipart/form-data" class="form panel">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="row">
+    <label class="field"><span>Name *</span><input name="name" value="<%= product.name %>" required></label>
+    <label class="field"><span>URL slug</span><input name="slug" value="<%= product.slug %>" placeholder="auto from name"></label>
+  </div>
+  <label class="field"><span>Tagline (short, shown on cards)</span><input name="tagline" value="<%= product.tagline %>" maxlength="160"></label>
+  <label class="field"><span>Description</span><textarea name="description" rows="6"><%= product.description %></textarea></label>
+  <div class="row">
+    <label class="field"><span>Price * (<%= settings.currency_symbol %>)</span><input name="price" value="<%= product.price %>" inputmode="decimal" placeholder="2.49" required></label>
+    <label class="field"><span>Compare-at price (strikethrough)</span><input name="compare_at" value="<%= product.compare_at %>" inputmode="decimal" placeholder="optional"></label>
+    <label class="field"><span>Stock *</span><input name="stock" type="number" min="0" value="<%= product.stock %>" required></label>
+  </div>
+  <div class="row">
+    <label class="field"><span>Flavour</span><input name="flavor" value="<%= product.flavor %>"></label>
+    <label class="field"><span>Volume (ml)</span><input name="volume_ml" type="number" min="0" value="<%= product.volume_ml || '' %>"></label>
+    <label class="field"><span>Caffeine (mg)</span><input name="caffeine_mg" type="number" min="0" value="<%= product.caffeine_mg || '' %>"></label>
+  </div>
+  <div class="row">
+    <label class="field"><span>Accent colour (used when there is no image)</span><input name="color" type="color" value="<%= product.color %>"></label>
+    <label class="field"><span>Sort order (lower = first)</span><input name="sort_order" type="number" value="<%= product.sort_order %>"></label>
+    <label class="check"><input type="checkbox" name="is_active" value="1" <%= product.is_active ? 'checked' : '' %>> Visible in shop</label>
+  </div>
+  <div class="field">
+    <span>Image (JPG/PNG/WEBP, max 5 MB, square works best)</span>
+    <% if (product.image) { %>
+      <div class="current-image"><img src="/uploads/<%= product.image %>" alt=""><label class="check"><input type="checkbox" name="remove_image" value="1"> Remove image</label></div>
+    <% } %>
+    <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+  </div>
+  <div class="actions">
+    <button class="btn">Save product</button>
+    <a href="/admin/products" class="btn btn-ghost">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/admin-footer') %>

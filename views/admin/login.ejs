@@ -1,0 +1,12 @@
+<%- include('../partials/admin-header') %>
+<div class="login-box">
+  <h1>⚡ Admin login</h1>
+  <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+  <form method="post" action="/admin/login" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label class="field"><span>Email</span><input type="email" name="email" value="<%= email %>" required autofocus autocomplete="username"></label>
+    <label class="field"><span>Password</span><input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn btn-block">Log in</button>
+  </form>
+</div>
+<%- include('../partials/admin-footer') %>

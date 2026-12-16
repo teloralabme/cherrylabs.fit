@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? `${title} · ${storeName}` : `${storeName} – Energy drinks delivered` %></title>
+  <meta name="description" content="<%= storeName %> energy drinks. Order online, pay cash on delivery.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body class="shop">
+<% if (settings.announcement) { %><div class="announce"><%= settings.announcement %></div><% } %>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo"><span class="logo-mark">⚡</span><%= storeName %></a>
+    <nav>
+      <a href="/#products">Shop</a>
+      <a href="/cart" class="cart-link">Cart<% if (cartCount) { %> <span class="badge"><%= cartCount %></span><% } %></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<% flash.forEach(function (f) { %><div class="flash flash-<%= f.type %>"><%= f.message %></div><% }) %>

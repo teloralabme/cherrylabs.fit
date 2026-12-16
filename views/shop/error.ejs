@@ -1,0 +1,8 @@
+<% if (typeof flash === 'undefined') { flash = []; } %>
+<%- include('../partials/shop-header') %>
+<div class="thanks">
+  <h1><%= title %></h1>
+  <p class="lead"><%= message %></p>
+  <a href="/" class="btn">Back to the shop</a>
+</div>
+<%- include('../partials/shop-footer') %>

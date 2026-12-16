@@ -1,0 +1,13 @@
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#111">
+  <h2 style="color:#e11d48">⚡ <%= storeName %></h2>
+  <p>Hi <%= order.customer_name %>,</p>
+  <% if (order.status === 'confirmed') { %>
+    <p>Good news – your order <strong><%= order.order_number %></strong> is confirmed and being packed.</p>
+  <% } else if (order.status === 'shipped') { %>
+    <p>Your order <strong><%= order.order_number %></strong> is on its way! The courier will collect <strong><%= money(order.total_cents) %></strong> in cash on delivery.</p>
+  <% } else if (order.status === 'cancelled') { %>
+    <p>Your order <strong><%= order.order_number %></strong> has been cancelled. If this is unexpected, just reply to this email.</p>
+  <% } %>
+  <%- include('_items', { items, order, money }) %>
+  <p style="color:#999;font-size:12px"><a href="<%= baseUrl %>" style="color:#999"><%= baseUrl.replace(/^https?:\/\//, '') %></a></p>
+</div>

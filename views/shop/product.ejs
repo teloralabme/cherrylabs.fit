@@ -1,0 +1,46 @@
+<%- include('../partials/shop-header') %>
+<div class="product-page">
+  <div class="product-visual" style="--c: <%= product.color %>"><%- include('../partials/product-visual', { p: product }) %></div>
+  <div class="product-info">
+    <a href="/" class="muted small">&larr; All drinks</a>
+    <h1><%= product.name %></h1>
+    <% if (product.tagline) { %><p class="lead"><%= product.tagline %></p><% } %>
+    <div class="price-row big">
+      <span class="price"><%= money(product.price_cents) %></span>
+      <% if (product.compare_at_cents && product.compare_at_cents > product.price_cents) { %><s class="muted"><%= money(product.compare_at_cents) %></s><% } %>
+    </div>
+    <ul class="specs">
+      <% if (product.flavor) { %><li><span>Flavour</span><%= product.flavor %></li><% } %>
+      <% if (product.volume_ml) { %><li><span>Volume</span><%= product.volume_ml %> ml</li><% } %>
+      <% if (product.caffeine_mg) { %><li><span>Caffeine</span><%= product.caffeine_mg %> mg / can</li><% } %>
+      <li><span>Availability</span><%= product.stock > 0 ? (product.stock <= 10 ? `Only ${product.stock} left` : 'In stock') : 'Sold out' %></li>
+    </ul>
+    <% if (product.stock > 0) { %>
+      <form method="post" action="/cart/add" class="add-form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="product_id" value="<%= product.id %>">
+        <label>Qty <input type="number" name="quantity" value="1" min="1" max="<%= Math.min(product.stock, Number(settings.max_qty_per_item) || 48) %>"></label>
+        <button class="btn">Add to cart</button>
+        <button class="btn btn-ghost" name="buy_now" value="1">Buy now</button>
+      </form>
+    <% } %>
+    <p class="muted small">💵 Pay cash on delivery. <%= settings.delivery_info %></p>
+    <% if (product.description) { %><div class="description"><%= product.description %></div><% } %>
+  </div>
+</div>
+
+<% if (others.length) { %>
+  <h2 class="section-title">You might also like</h2>
+  <div class="grid">
+    <% others.forEach(function (p) { %>
+      <article class="card">
+        <a href="/p/<%= p.slug %>" class="card-visual" style="--c: <%= p.color %>"><%- include('../partials/product-visual', { p }) %></a>
+        <div class="card-body">
+          <h3><a href="/p/<%= p.slug %>"><%= p.name %></a></h3>
+          <span class="price"><%= money(p.price_cents) %></span>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/shop-footer') %>

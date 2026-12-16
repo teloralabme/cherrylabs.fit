@@ -1,0 +1,19 @@
+<%- include('../partials/shop-header') %>
+<div class="thanks">
+  <div class="big-emoji">⚡</div>
+  <h1>Thank you, <%= order.customer_name.split(' ')[0] %>!</h1>
+  <p class="lead">Your order <strong><%= order.order_number %></strong> has been received.</p>
+  <p>We'll contact you on <strong><%= order.phone %></strong> if anything is unclear. A confirmation was sent to <strong><%= order.email %></strong>.</p>
+  <div class="summary">
+    <ul class="summary-items">
+      <% items.forEach(function (i) { %><li><span><%= i.quantity %> × <%= i.product_name %></span><span><%= money(i.line_total_cents) %></span></li><% }) %>
+    </ul>
+    <dl class="totals">
+      <dt>Delivery</dt><dd><%= order.shipping_cents ? money(order.shipping_cents) : 'Free' %></dd>
+      <dt class="total">Pay on delivery</dt><dd class="total"><%= money(order.total_cents) %></dd>
+    </dl>
+    <p class="muted small">Delivering to: <%= order.address %>, <%= order.postal_code %> <%= order.city %></p>
+  </div>
+  <a href="/" class="btn">Continue shopping</a>
+</div>
+<%- include('../partials/shop-footer') %>

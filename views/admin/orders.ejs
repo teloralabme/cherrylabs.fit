@@ -1,0 +1,42 @@
+<%- include('../partials/admin-header') %>
+<div class="page-head">
+  <h1>Orders <span class="muted small">(<%= total %>)</span></h1>
+  <a class="btn btn-ghost" href="/admin/orders.csv?status=<%= status %>&q=<%= encodeURIComponent(q) %>">Export CSV</a>
+</div>
+<div class="tabs">
+  <a href="/admin/orders" class="<%= !status ? 'active' : '' %>">All</a>
+  <% statuses.forEach(function (s) { %>
+    <a href="/admin/orders?status=<%= s %>" class="<%= status === s ? 'active' : '' %>"><%= statusLabels[s] %> <span class="muted">(<%= counts[s] || 0 %>)</span></a>
+  <% }) %>
+</div>
+<form method="get" class="search">
+  <input type="hidden" name="status" value="<%= status %>">
+  <input type="search" name="q" value="<%= q %>" placeholder="Search order #, name, email, phone, city">
+  <button class="btn btn-ghost">Search</button>
+</form>
+<% if (!orders.length) { %><p class="muted">No orders found.</p><% } else { %>
+<table class="table">
+  <thead><tr><th>Order</th><th>Date (UTC)</th><th>Customer</th><th>Phone</th><th>City</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody>
+  <% orders.forEach(function (o) { %>
+    <tr>
+      <td><a href="/admin/orders/<%= o.id %>"><strong><%= o.order_number %></strong></a></td>
+      <td class="nowrap"><%= o.created_at.slice(0, 16) %></td>
+      <td><%= o.customer_name %></td>
+      <td class="nowrap"><a href="tel:<%= o.phone %>"><%= o.phone %></a></td>
+      <td><%= o.city %></td>
+      <td class="nowrap"><%= money(o.total_cents) %></td>
+      <td><%- include('../partials/status', { s: o.status }) %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% if (pages > 1) { %>
+<div class="pager">
+  <% for (let i = 1; i <= pages; i++) { %>
+    <a href="/admin/orders?status=<%= status %>&q=<%= encodeURIComponent(q) %>&page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+  <% } %>
+</div>
+<% } %>
+<% } %>
+<%- include('../partials/admin-footer') %>
