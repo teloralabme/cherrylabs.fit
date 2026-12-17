@@ -20,6 +20,14 @@ function centsToInput(cents) {
   return (cents / 100).toFixed(2);
 }
 
+/** 473 -> "16 fl oz (473 ml)". Sizes are stored in ml. */
+function formatVolume(ml) {
+  if (!ml) return '';
+  const oz = ml / 29.5735;
+  const ozText = Math.abs(oz - Math.round(oz)) < 0.1 ? String(Math.round(oz)) : oz.toFixed(1);
+  return `${ozText} fl oz (${ml} ml)`;
+}
+
 function slugify(str) {
   return String(str)
     .normalize('NFKD')
@@ -56,6 +64,7 @@ const RESTOCKED_STATUSES = new Set(['cancelled', 'returned']);
 
 module.exports = {
   formatMoney,
+  formatVolume,
   parseMoney,
   centsToInput,
   slugify,

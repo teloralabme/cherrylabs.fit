@@ -194,7 +194,7 @@ Create your admin account (and optionally sample products):
 
 ```bash
 deploy$ npm run create-admin -- you@example.com "a-long-unique-password"
-deploy$ npm run seed        # optional: sample products you can edit or delete later
+deploy$ npm run seed        # the 6 drinks with photos (set real prices/stock in the admin)
 ```
 
 ## 8. Run it as a service (systemd)

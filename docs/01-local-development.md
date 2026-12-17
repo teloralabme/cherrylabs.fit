@@ -14,7 +14,7 @@ Run the store on your own computer to try it out or change things before deployi
 
 ```bash
 npm install
-npm run seed                                   # adds 6 sample drinks (only if there are no products yet)
+npm run seed                                   # adds the 6 Cherry Labs drinks with photos (only if there are no products yet)
 npm run create-admin -- you@example.com "a-long-password"
 npm run dev
 ```
@@ -49,7 +49,7 @@ Store settings such as currency, delivery fee and contact info are **not** in `.
 |---|---|
 | `npm run dev` | Start with auto-reload |
 | `npm start` | Start normally (used in production) |
-| `npm run seed` | Add sample products to an empty store |
+| `npm run seed` | Add the product range (with photos from `public/img/products/`) to an empty store |
 | `npm run create-admin -- <email> <password>` | Create an admin, or **reset the password** of an existing one |
 | `npm run backup` | Copy database + images into `./backups/` (keeps the last 14) |
 

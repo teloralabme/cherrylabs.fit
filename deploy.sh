@@ -196,8 +196,8 @@ EOF
   if [ "$(as_app "sqlite3 $Q_APP_DIR/data/store.db 'SELECT COUNT(*) FROM admins'" 2>/dev/null || echo 0)" = "0" ]; then
     cmd_admin
     if [ "$(as_app "sqlite3 $Q_APP_DIR/data/store.db 'SELECT COUNT(*) FROM products'" 2>/dev/null || echo 0)" = "0" ]; then
-      read -rp "  Add the 6 sample products so the shop isn't empty? [y/N] " a
-      [[ "$a" =~ ^[Yy] ]] && as_app "cd $Q_APP_DIR && npm run -s seed"
+      read -rp "  Add the Cherry Labs range (6 drinks with photos)? [Y/n] " a
+      [[ "$a" =~ ^[Nn] ]] || as_app "cd $Q_APP_DIR && npm run -s seed"
     fi
   else
     ok "Admin account already exists"

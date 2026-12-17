@@ -12,7 +12,7 @@ Admin panel: `https://cherrylabs.fit/admin`
    - **New-order notification email**, so you get an email for every order
    - Public contact email and phone, shown in the footer and order emails
 2. **Send test email** (Settings page) to confirm Amazon SES works.
-3. **Products**: delete or edit the sample drinks, then add your own with photos and real stock.
+3. **Products**: the six drinks from `npm run seed` come with photos. Set the real prices and stock, and fill in **Caffeine (mg)**, which is left empty on purpose.
 4. **Account**: add a login for anyone else who handles orders, so nobody shares passwords.
 5. Place one **test order** yourself, walk it through the statuses, then set it to *Cancelled*.
 
@@ -39,7 +39,8 @@ Every order starts as **New**. Suggested daily routine:
 ## Products
 
 - **New product**: name and price are required. The URL slug is created from the name.
-- **Image**: JPG/PNG/WEBP, max 5 MB. Square images (e.g. 1200×1200) look best. With no image, the shop draws a can in the product's **accent colour**.
+- **Image**: JPG/PNG/WEBP, max 5 MB. Use **portrait images at 8:9, like the existing photos (1184×1328)**; other shapes get cropped at the edges. WEBP keeps pages fast. With no image, the shop draws a can in the product's **accent colour**.
+- **Can size** is entered in ml and shown as fl oz, e.g. 473 → "16 fl oz (473 ml)". For multipacks, enter the size of one can.
 - **Compare-at price** shows as a struck-through "was" price. Leave it empty if there's no discount.
 - **Visible in shop** off hides a product without deleting it. Prefer hiding to deleting.
 - **Sort order**: lower numbers show first.

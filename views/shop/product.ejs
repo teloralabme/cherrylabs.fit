@@ -11,7 +11,7 @@
     </div>
     <ul class="specs">
       <% if (product.flavor) { %><li><span>Flavour</span><%= product.flavor %></li><% } %>
-      <% if (product.volume_ml) { %><li><span>Volume</span><%= product.volume_ml %> ml</li><% } %>
+      <% if (product.volume_ml) { %><li><span>Can size</span><%= volume(product.volume_ml) %></li><% } %>
       <% if (product.caffeine_mg) { %><li><span>Caffeine</span><%= product.caffeine_mg %> mg / can</li><% } %>
       <li><span>Availability</span><%= product.stock > 0 ? (product.stock <= 10 ? `Only ${product.stock} left` : 'In stock') : 'Sold out' %></li>
     </ul>

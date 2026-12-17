@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 const { db, getSettings } = require('./db');
-const { formatMoney, STATUS_LABELS } = require('./helpers');
+const { formatMoney, formatVolume, STATUS_LABELS } = require('./helpers');
 const config = require('./config');
 
 function csrfToken(req) {
@@ -49,6 +49,7 @@ function locals(req, res, next) {
   res.locals.storeName = config.storeName;
   res.locals.money = (c) => formatMoney(c, settings);
   res.locals.statusLabels = STATUS_LABELS;
+  res.locals.volume = formatVolume;
   res.locals.csrf = csrfToken(req);
   res.locals.flash = req.session.flash || [];
   res.locals.currentPath = req.path;

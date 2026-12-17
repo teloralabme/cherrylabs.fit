@@ -58,7 +58,7 @@ data/              (created at runtime, git-ignored) store.db + uploaded images
 
 ```bash
 npm install
-npm run seed                                   # optional sample products
+npm run seed                                   # the 6 drinks with photos
 npm run create-admin -- you@example.com "a-long-password"
 npm run dev                                    # http://127.0.0.1:3000  ·  admin: /admin
 ```
